@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decision report: {{ title }}</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 1.5rem; }
+  th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; vertical-align: top; }
+  h2 { margin-top: 2rem; font-size: 1.1rem; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  @media print { body { margin: 0; max-width: none; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Decision report: {{ title }}</h1>
+<p><strong>{{ "Approved" if approval.decision == "approve" else "Rejected" }}</strong>
+{% if chosen %}: {{ chosen.vendor_name }}{% endif %}
+by {{ approval.approver_email }} on {{ approval.at }}.<br>Reason: {{ approval.reason }}</p>
+
+<h2>Request</h2>
+<table>
+  {% for name, value in requirements.items() %}
+  <tr><th>{{ name.replace("_", " ") }}</th><td>{{ value if value is not none else "no limit" }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Comparison{% if as_of %} (as of {{ as_of }}){% endif %}</h2>
+<table>
+  <tr><th>Rank</th><th>Vendor</th><th>Model</th><th>Landed total</th><th>Per unit</th><th>Tax</th><th>Score</th><th>Notes</th></tr>
+  {% for r in results %}
+  <tr>
+    <td>{{ r.rank or "not eligible" }}</td><td>{{ r.vendor_name }}</td><td>{{ r.model or "" }}</td>
+    <td class="num">{{ r.landed_total }}</td><td class="num">{{ r.effective_unit_cost }}</td>
+    <td class="num">{{ r.tax or "" }}</td><td class="num">{{ r.score or "" }}</td>
+    <td>{% if r.failures %}Fails: {{ r.failures|join(", ") }}. {% endif %}
+        {% if r.missing %}Missing: {{ r.missing|join(", ") }}. {% endif %}
+        {{ r.notes|join(". ") }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8">No quote was compared.</td></tr>
+  {% endfor %}
+</table>
+
+{% if explanation %}
+<h2>Recommendation</h2>
+<p>{{ explanation.summary }}</p>
+{% for heading, key in [("Strengths", "strengths"), ("Trade-offs", "tradeoffs"), ("Risks", "risks")] %}
+  {% if explanation[key] %}<h3>{{ heading }}</h3>
+  <ul>{% for reason in explanation[key] %}<li>{{ reason.text }}</li>{% endfor %}</ul>{% endif %}
+{% endfor %}
+{% endif %}
+
+<h2>Evidence</h2>
+{% for d in documents %}
+<h3>{{ d.filename }} ({{ d.status }}){% if d.exclude_reason %}: {{ d.exclude_reason }}{% endif %}</h3>
+{% if d.fields %}
+<table>
+  <tr><th>Field</th><th>Value</th><th>Status</th><th>Source</th></tr>
+  {% for f in d.fields if f.status != "not_found" or f.review %}
+  <tr><td>{{ f.path }}</td><td>{{ f.raw_text or "not stated" }}</td><td>{{ f.status }}</td>
+      <td>{% if f.review %}
+        {{ {"correct": "corrected", "confirm": "confirmed", "not_stated": "marked not stated"}[f.review.action] }} by {{ f.review.by }}: {{ f.review.reason }}
+        {% if f.review.original %}<br>Document text first read: “{{ f.review.original }}”{% endif %}
+        {% if f.quote and f.review.action == "confirm" %}<br>“{{ f.quote }}” (page {{ f.page }}){% endif %}
+      {% elif f.quote %}“{{ f.quote }}” (page {{ f.page }}){% else %}entered by a reviewer{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endfor %}
+
+<h2>Audit trail</h2>
+<table>
+  <tr><th>Time</th><th>Who</th><th>Event</th><th>Details</th></tr>
+  {% for e in audit %}
+  <tr><td>{{ e.at }}</td><td>{{ e.actor_email or "system" }}</td><td>{{ e.event }}</td><td>{{ e.data|tojson }}</td></tr>
+  {% endfor %}
+</table>
+</body>
+</html>

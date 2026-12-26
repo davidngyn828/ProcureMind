@@ -1,0 +1,205 @@
+[
+ {
+  "name": "demo",
+  "today": "2026-12-25",
+  "requirements": {
+   "quantity": 500,
+   "min_ram_gb": 16,
+   "min_storage_gb": 512,
+   "min_warranty_months": 36,
+   "budget_per_unit": "600.00",
+   "currency": "USD",
+   "max_delivery_days": null,
+   "weights": {
+    "price": "0.60",
+    "delivery": "0.20",
+    "warranty": "0.10",
+    "payment": "0.10"
+   }
+  },
+  "documents": [
+   "northwind",
+   "contoso",
+   "initech",
+   "fabrikam"
+  ],
+  "reviews": [
+   {
+    "document_id": "initech",
+    "type": "acknowledge",
+    "code": "totals_disagree",
+    "reason": "Checked with the vendor"
+   }
+  ],
+  "expected_order": [
+   "northwind",
+   "contoso",
+   "initech"
+  ],
+  "expected_failures": {
+   "fabrikam": [
+    "budget"
+   ]
+  }
+ },
+ {
+  "name": "pricing",
+  "today": "2026-12-25",
+  "requirements": {
+   "quantity": 500,
+   "min_ram_gb": 16,
+   "min_storage_gb": 512,
+   "min_warranty_months": 36,
+   "budget_per_unit": "600.00",
+   "currency": "USD",
+   "max_delivery_days": null,
+   "weights": {
+    "price": "0.60",
+    "delivery": "0.20",
+    "warranty": "0.10",
+    "payment": "0.10"
+   }
+  },
+  "documents": [
+   "umbrella-tiers",
+   "hooli-optional-fee",
+   "vandelay-early-payment",
+   "soylent-tax"
+  ],
+  "reviews": [],
+  "expected_order": [
+   "umbrella-tiers",
+   "soylent-tax",
+   "hooli-optional-fee",
+   "vandelay-early-payment"
+  ],
+  "expected_failures": {}
+ },
+ {
+  "name": "eligibility",
+  "today": "2026-12-25",
+  "requirements": {
+   "quantity": 500,
+   "min_ram_gb": 16,
+   "min_storage_gb": 512,
+   "min_warranty_months": 36,
+   "budget_per_unit": "600.00",
+   "currency": "USD",
+   "max_delivery_days": 21,
+   "weights": {
+    "price": "0.60",
+    "delivery": "0.20",
+    "warranty": "0.10",
+    "payment": "0.10"
+   }
+  },
+  "documents": [
+   "northwind",
+   "stark-expired",
+   "wayne-low-ram",
+   "acme-small-disk",
+   "globex-short-warranty",
+   "pied-euro",
+   "tyrell-slow",
+   "oscorp-over-budget"
+  ],
+  "reviews": [],
+  "expected_order": [
+   "northwind"
+  ],
+  "expected_failures": {
+   "stark-expired": [
+    "expired"
+   ],
+   "wayne-low-ram": [
+    "ram"
+   ],
+   "acme-small-disk": [
+    "storage"
+   ],
+   "globex-short-warranty": [
+    "warranty"
+   ],
+   "pied-euro": [
+    "currency"
+   ],
+   "tyrell-slow": [
+    "delivery"
+   ],
+   "oscorp-over-budget": [
+    "budget"
+   ]
+  }
+ },
+ {
+  "name": "review",
+  "today": "2026-12-25",
+  "requirements": {
+   "quantity": 500,
+   "min_ram_gb": 16,
+   "min_storage_gb": 512,
+   "min_warranty_months": 36,
+   "budget_per_unit": "600.00",
+   "currency": "USD",
+   "max_delivery_days": null,
+   "weights": {
+    "price": "0.60",
+    "delivery": "0.20",
+    "warranty": "0.10",
+    "payment": "0.10"
+   }
+  },
+  "documents": [
+   "kestrel-two-configs",
+   "aperture-no-warranty",
+   "monarch-tax-included",
+   "cyberdyne-conditional-fee",
+   "massive-partial-quantity",
+   "sirius-injection"
+  ],
+  "reviews": [
+   {
+    "document_id": "kestrel-two-configs",
+    "type": "select_line",
+    "line_index": 1,
+    "reason": "Checked with the vendor"
+   },
+   {
+    "document_id": "aperture-no-warranty",
+    "type": "correct",
+    "path": "line_items[0].warranty",
+    "value": "36 months",
+    "reason": "Checked with the vendor"
+   },
+   {
+    "document_id": "monarch-tax-included",
+    "type": "correct",
+    "path": "line_items[0].unit_price",
+    "value": "$560.00",
+    "reason": "Checked with the vendor"
+   },
+   {
+    "document_id": "cyberdyne-conditional-fee",
+    "type": "correct",
+    "path": "fees[0].amount",
+    "value": "$2,000.00",
+    "reason": "Checked with the vendor"
+   },
+   {
+    "document_id": "massive-partial-quantity",
+    "type": "acknowledge",
+    "code": "quantity_differs",
+    "reason": "Checked with the vendor"
+   }
+  ],
+  "expected_order": [
+   "cyberdyne-conditional-fee",
+   "aperture-no-warranty",
+   "monarch-tax-included",
+   "kestrel-two-configs",
+   "massive-partial-quantity",
+   "sirius-injection"
+  ],
+  "expected_failures": {}
+ }
+]

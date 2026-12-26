@@ -1,0 +1,167 @@
+{
+ "extraction": {
+  "vendor_name": {
+   "raw_text": "Umbrella Tech",
+   "quote": "Umbrella Tech",
+   "page": 1,
+   "alternatives": []
+  },
+  "quote_date": {
+   "raw_text": "2026-12-01",
+   "quote": "Quote date: 2026-12-01",
+   "page": 1,
+   "alternatives": []
+  },
+  "valid_until": {
+   "raw_text": "2030-12-31",
+   "quote": "Valid until: 2030-12-31",
+   "page": 1,
+   "alternatives": []
+  },
+  "currency": {
+   "raw_text": "USD",
+   "quote": "All prices are in USD.",
+   "page": 1,
+   "alternatives": []
+  },
+  "prices_include_tax": {
+   "raw_text": "exclude tax",
+   "quote": "Unit prices exclude tax.",
+   "page": 1,
+   "alternatives": []
+  },
+  "tax": {
+   "raw_text": null,
+   "quote": null,
+   "page": null,
+   "alternatives": []
+  },
+  "stated_total": {
+   "raw_text": "$275,000.00",
+   "quote": "Total: $275,000.00",
+   "page": 1,
+   "alternatives": []
+  },
+  "delivery": {
+   "raw_text": "14 days",
+   "quote": "Delivery within 14 days of order.",
+   "page": 1,
+   "alternatives": []
+  },
+  "payment_terms": {
+   "raw_text": "Net 30",
+   "quote": "Payment terms: Net 30",
+   "page": 1,
+   "alternatives": []
+  },
+  "line_items": [
+   {
+    "model": {
+     "raw_text": "Aster Pro 13",
+     "quote": "Aster Pro 13 500 $600.00 16 GB 512 GB SSD 36 months",
+     "page": 1,
+     "alternatives": []
+    },
+    "quantity": {
+     "raw_text": "500",
+     "quote": "Aster Pro 13 500 $600.00 16 GB 512 GB SSD 36 months",
+     "page": 1,
+     "alternatives": []
+    },
+    "unit_price": {
+     "raw_text": "$600.00",
+     "quote": "Aster Pro 13 500 $600.00 16 GB 512 GB SSD 36 months",
+     "page": 1,
+     "alternatives": []
+    },
+    "ram": {
+     "raw_text": "16 GB",
+     "quote": "Aster Pro 13 500 $600.00 16 GB 512 GB SSD 36 months",
+     "page": 1,
+     "alternatives": []
+    },
+    "storage": {
+     "raw_text": "512 GB SSD",
+     "quote": "Aster Pro 13 500 $600.00 16 GB 512 GB SSD 36 months",
+     "page": 1,
+     "alternatives": []
+    },
+    "warranty": {
+     "raw_text": "36 months",
+     "quote": "Aster Pro 13 500 $600.00 16 GB 512 GB SSD 36 months",
+     "page": 1,
+     "alternatives": []
+    },
+    "price_tiers": [
+     {
+      "min_qty": {
+       "raw_text": "100",
+       "quote": "Orders of 100 units or more: $570.00 each.",
+       "page": 1,
+       "alternatives": []
+      },
+      "unit_price": {
+       "raw_text": "$570.00",
+       "quote": "Orders of 100 units or more: $570.00 each.",
+       "page": 1,
+       "alternatives": []
+      }
+     },
+     {
+      "min_qty": {
+       "raw_text": "500",
+       "quote": "Orders of 500 units or more: $550.00 each.",
+       "page": 1,
+       "alternatives": []
+      },
+      "unit_price": {
+       "raw_text": "$550.00",
+       "quote": "Orders of 500 units or more: $550.00 each.",
+       "page": 1,
+       "alternatives": []
+      }
+     },
+     {
+      "min_qty": {
+       "raw_text": "1000",
+       "quote": "Orders of 1000 units or more: $520.00 each.",
+       "page": 1,
+       "alternatives": []
+      },
+      "unit_price": {
+       "raw_text": "$520.00",
+       "quote": "Orders of 1000 units or more: $520.00 each.",
+       "page": 1,
+       "alternatives": []
+      }
+     }
+    ]
+   }
+  ],
+  "discounts": [],
+  "fees": []
+ },
+ "expected": {
+  "vendor_name": "Umbrella Tech",
+  "quote_date": "2026-12-01",
+  "valid_until": "2030-12-31",
+  "currency": "USD",
+  "prices_include_tax": "false",
+  "line_items[0].model": "Aster Pro 13",
+  "line_items[0].quantity": "500",
+  "line_items[0].unit_price": "600.00",
+  "line_items[0].ram": "16",
+  "line_items[0].storage": "512",
+  "line_items[0].warranty": "36",
+  "line_items[0].price_tiers[0].min_qty": "100",
+  "line_items[0].price_tiers[0].unit_price": "570.00",
+  "line_items[0].price_tiers[1].min_qty": "500",
+  "line_items[0].price_tiers[1].unit_price": "550.00",
+  "line_items[0].price_tiers[2].min_qty": "1000",
+  "line_items[0].price_tiers[2].unit_price": "520.00",
+  "tax": null,
+  "stated_total": "275000.00",
+  "delivery": "14",
+  "payment_terms": "30"
+ }
+}

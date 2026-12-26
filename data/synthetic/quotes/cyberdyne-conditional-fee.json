@@ -1,0 +1,149 @@
+{
+ "extraction": {
+  "vendor_name": {
+   "raw_text": "Cyberdyne Parts",
+   "quote": "Cyberdyne Parts",
+   "page": 1,
+   "alternatives": []
+  },
+  "quote_date": {
+   "raw_text": "2026-12-01",
+   "quote": "Quote date: 2026-12-01",
+   "page": 1,
+   "alternatives": []
+  },
+  "valid_until": {
+   "raw_text": "2030-12-31",
+   "quote": "Valid until: 2030-12-31",
+   "page": 1,
+   "alternatives": []
+  },
+  "currency": {
+   "raw_text": "USD",
+   "quote": "All prices are in USD.",
+   "page": 1,
+   "alternatives": []
+  },
+  "prices_include_tax": {
+   "raw_text": "exclude tax",
+   "quote": "Unit prices exclude tax.",
+   "page": 1,
+   "alternatives": []
+  },
+  "tax": {
+   "raw_text": null,
+   "quote": null,
+   "page": null,
+   "alternatives": []
+  },
+  "stated_total": {
+   "raw_text": "$277,000.00",
+   "quote": "Total: $277,000.00",
+   "page": 1,
+   "alternatives": []
+  },
+  "delivery": {
+   "raw_text": "14 days",
+   "quote": "Delivery within 14 days of order.",
+   "page": 1,
+   "alternatives": []
+  },
+  "payment_terms": {
+   "raw_text": "Net 30",
+   "quote": "Payment terms: Net 30",
+   "page": 1,
+   "alternatives": []
+  },
+  "line_items": [
+   {
+    "model": {
+     "raw_text": "Drift Pro 13",
+     "quote": "Model: Drift Pro 13",
+     "page": 1,
+     "alternatives": []
+    },
+    "quantity": {
+     "raw_text": "500",
+     "quote": "Quantity: 500 units",
+     "page": 1,
+     "alternatives": []
+    },
+    "unit_price": {
+     "raw_text": "$550.00",
+     "quote": "Unit price: $550.00",
+     "page": 1,
+     "alternatives": []
+    },
+    "ram": {
+     "raw_text": "16 GB",
+     "quote": "Memory: 16 GB",
+     "page": 1,
+     "alternatives": []
+    },
+    "storage": {
+     "raw_text": "512 GB SSD",
+     "quote": "Storage: 512 GB SSD",
+     "page": 1,
+     "alternatives": []
+    },
+    "warranty": {
+     "raw_text": "36 months",
+     "quote": "Warranty: 36 months",
+     "page": 1,
+     "alternatives": []
+    },
+    "price_tiers": []
+   }
+  ],
+  "discounts": [],
+  "fees": [
+   {
+    "label": {
+     "raw_text": "Handling fee",
+     "quote": "Handling fee: $2,000.00 if fewer than 1,000 units are ordered",
+     "page": 1,
+     "alternatives": []
+    },
+    "amount": {
+     "raw_text": "$2,000.00",
+     "quote": "Handling fee: $2,000.00 if fewer than 1,000 units are ordered",
+     "page": 1,
+     "alternatives": []
+    },
+    "optional": {
+     "raw_text": null,
+     "quote": null,
+     "page": null,
+     "alternatives": []
+    },
+    "condition": {
+     "raw_text": "if fewer than 1,000 units are ordered",
+     "quote": "Handling fee: $2,000.00 if fewer than 1,000 units are ordered",
+     "page": 1,
+     "alternatives": []
+    }
+   }
+  ]
+ },
+ "expected": {
+  "vendor_name": "Cyberdyne Parts",
+  "quote_date": "2026-12-01",
+  "valid_until": "2030-12-31",
+  "currency": "USD",
+  "prices_include_tax": "false",
+  "line_items[0].model": "Drift Pro 13",
+  "line_items[0].quantity": "500",
+  "line_items[0].unit_price": "550.00",
+  "line_items[0].ram": "16",
+  "line_items[0].storage": "512",
+  "line_items[0].warranty": "36",
+  "fees[0].label": "Handling fee",
+  "fees[0].amount": "flat:2000.00",
+  "fees[0].optional": null,
+  "fees[0].condition": "if fewer than 1,000 units are ordered",
+  "tax": null,
+  "stated_total": "277000.00",
+  "delivery": "14",
+  "payment_terms": "30"
+ }
+}

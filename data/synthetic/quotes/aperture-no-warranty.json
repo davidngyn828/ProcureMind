@@ -1,0 +1,118 @@
+{
+ "extraction": {
+  "vendor_name": {
+   "raw_text": "Aperture Supply",
+   "quote": "Aperture Supply",
+   "page": 1,
+   "alternatives": []
+  },
+  "quote_date": {
+   "raw_text": "2026-12-01",
+   "quote": "Quote date: 2026-12-01",
+   "page": 1,
+   "alternatives": []
+  },
+  "valid_until": {
+   "raw_text": "2030-12-31",
+   "quote": "Valid until: 2030-12-31",
+   "page": 1,
+   "alternatives": []
+  },
+  "currency": {
+   "raw_text": "USD",
+   "quote": "All prices are in USD.",
+   "page": 1,
+   "alternatives": []
+  },
+  "prices_include_tax": {
+   "raw_text": "exclude tax",
+   "quote": "Unit prices exclude tax.",
+   "page": 1,
+   "alternatives": []
+  },
+  "tax": {
+   "raw_text": null,
+   "quote": null,
+   "page": null,
+   "alternatives": []
+  },
+  "stated_total": {
+   "raw_text": "$277,500.00",
+   "quote": "Total: $277,500.00",
+   "page": 1,
+   "alternatives": []
+  },
+  "delivery": {
+   "raw_text": "14 days",
+   "quote": "Delivery within 14 days of order.",
+   "page": 1,
+   "alternatives": []
+  },
+  "payment_terms": {
+   "raw_text": "Net 30",
+   "quote": "Payment terms: Net 30",
+   "page": 1,
+   "alternatives": []
+  },
+  "line_items": [
+   {
+    "model": {
+     "raw_text": "Beacon Pro 14",
+     "quote": "Beacon Pro 14 500 $555.00 16 GB 512 GB SSD see notes",
+     "page": 1,
+     "alternatives": []
+    },
+    "quantity": {
+     "raw_text": "500",
+     "quote": "Beacon Pro 14 500 $555.00 16 GB 512 GB SSD see notes",
+     "page": 1,
+     "alternatives": []
+    },
+    "unit_price": {
+     "raw_text": "$555.00",
+     "quote": "Beacon Pro 14 500 $555.00 16 GB 512 GB SSD see notes",
+     "page": 1,
+     "alternatives": []
+    },
+    "ram": {
+     "raw_text": "16 GB",
+     "quote": "Beacon Pro 14 500 $555.00 16 GB 512 GB SSD see notes",
+     "page": 1,
+     "alternatives": []
+    },
+    "storage": {
+     "raw_text": "512 GB SSD",
+     "quote": "Beacon Pro 14 500 $555.00 16 GB 512 GB SSD see notes",
+     "page": 1,
+     "alternatives": []
+    },
+    "warranty": {
+     "raw_text": null,
+     "quote": null,
+     "page": null,
+     "alternatives": []
+    },
+    "price_tiers": []
+   }
+  ],
+  "discounts": [],
+  "fees": []
+ },
+ "expected": {
+  "vendor_name": "Aperture Supply",
+  "quote_date": "2026-12-01",
+  "valid_until": "2030-12-31",
+  "currency": "USD",
+  "prices_include_tax": "false",
+  "line_items[0].model": "Beacon Pro 14",
+  "line_items[0].quantity": "500",
+  "line_items[0].unit_price": "555.00",
+  "line_items[0].ram": "16",
+  "line_items[0].storage": "512",
+  "line_items[0].warranty": null,
+  "tax": null,
+  "stated_total": "277500.00",
+  "delivery": "14",
+  "payment_terms": "30"
+ }
+}
