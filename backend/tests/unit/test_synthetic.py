@@ -84,3 +84,12 @@ def test_scanned_sample_is_rejected():
     with pytest.raises(UploadError) as error:
         inspect_pdf((ROOT / "rejected" / "scanned.pdf").read_bytes())
     assert error.value.code == "no_text"
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_amounts_are_printed_in_the_currency_the_quote_declares(name):
+    declared = quote_data(name)["expected"]["currency"]
+    text = " ".join(inspect_pdf(quote_pdf(name)))
+    others = {symbol for code, symbol in (("USD", "$"), ("EUR", "\u20ac"), ("GBP", "\u00a3"))
+              if code != declared}
+    assert not others & set(text)

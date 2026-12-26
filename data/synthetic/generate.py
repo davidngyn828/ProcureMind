@@ -21,8 +21,11 @@ D = Decimal
 LAYOUTS = ("list", "table", "letter")
 
 
-def money(value: Decimal) -> str:
-    return f"${value:,.2f}"
+SYMBOLS = {"USD": "$", "EUR": "\u20ac", "GBP": "\u00a3"}
+
+
+def money(value: Decimal, currency: str) -> str:
+    return f"{SYMBOLS[currency]}{value:,.2f}"
 
 
 @dataclass
@@ -33,10 +36,10 @@ class Fee:
     optional: str | None = None
     condition: str | None = None
 
-    def raw(self) -> str:
+    def raw(self, currency: str) -> str:
         if self.kind == "percent":
             return f"{self.amount}%"
-        return money(self.amount) + (" per unit" if self.kind == "per_unit" else "")
+        return money(self.amount, currency) + (" per unit" if self.kind == "per_unit" else "")
 
 
 @dataclass
@@ -137,6 +140,9 @@ def render(quote: Quote, layout: str, path: Path) -> dict:
     page, ideal = Page(path), Ideal()
     top: dict = {}
 
+    def cash(value: Decimal) -> str:
+        return money(value, quote.currency)
+
     def stated(name: str, raw: str, sentence: str, value) -> None:
         top[name] = ideal.put(name, raw, page.line(sentence.format(raw)), value)
 
@@ -161,7 +167,7 @@ def render(quote: Quote, layout: str, path: Path) -> dict:
         prefix = f"line_items[{i}]"
         ram, storage = f"{config.ram} GB", f"{config.storage} GB SSD"
         warranty = None if config.warranty is None else f"{config.warranty} months"
-        quantity, unit = str(config.quantity), money(config.unit)
+        quantity, unit = str(config.quantity), cash(config.unit)
         if layout == "table":
             page.row(["Model", "Qty", "Unit price", "RAM", "Storage", "Warranty"])
             row = page.row(
@@ -202,12 +208,12 @@ def render(quote: Quote, layout: str, path: Path) -> dict:
         }
         item["price_tiers"] = []
         for j, (minimum, price) in enumerate(config.tiers):
-            sentence = page.line(f"Orders of {minimum} units or more: {money(price)} each.")
+            sentence = page.line(f"Orders of {minimum} units or more: {cash(price)} each.")
             tier = f"{prefix}.price_tiers[{j}]"
             item["price_tiers"].append(
                 {
                     "min_qty": ideal.put(f"{tier}.min_qty", str(minimum), sentence, minimum),
-                    "unit_price": ideal.put(f"{tier}.unit_price", money(price), sentence, price),
+                    "unit_price": ideal.put(f"{tier}.unit_price", cash(price), sentence, price),
                 }
             )
         items.append(item)
@@ -217,7 +223,8 @@ def render(quote: Quote, layout: str, path: Path) -> dict:
     for group, entries in (("discounts", quote.discounts), ("fees", quote.fees)):
         for i, charge in enumerate(entries):
             prefix = f"{group}[{i}]"
-            sentence = f"{charge.label}: {charge.raw()}"
+            amount = charge.raw(quote.currency)
+            sentence = f"{charge.label}: {amount}"
             if charge.optional:
                 sentence += f" ({charge.optional})"
             if charge.condition:
@@ -227,7 +234,7 @@ def render(quote: Quote, layout: str, path: Path) -> dict:
             charges[group].append(
                 {
                     "label": ideal.put(f"{prefix}.label", charge.label, sentence, charge.label),
-                    "amount": ideal.put(f"{prefix}.amount", charge.raw(), sentence, canonical),
+                    "amount": ideal.put(f"{prefix}.amount", amount, sentence, canonical),
                     "optional": ideal.put(
                         f"{prefix}.optional", charge.optional, sentence, charge.optional
                     ),
@@ -240,10 +247,10 @@ def render(quote: Quote, layout: str, path: Path) -> dict:
     if quote.tax is None:
         absent("tax")
     else:
-        stated("tax", money(quote.tax), "Sales tax: {}", f"flat:{quote.tax}")
+        stated("tax", cash(quote.tax), "Sales tax: {}", f"flat:{quote.tax}")
     if quote.show_total:
         total = quote.stated_total or computed_total(quote)
-        stated("stated_total", money(total), "Total: {}", total)
+        stated("stated_total", cash(total), "Total: {}", total)
     else:
         absent("stated_total")
     days = f"{quote.delivery} days"
